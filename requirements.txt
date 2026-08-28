@@ -8,3 +8,4 @@ Werkzeug==3.0.4
 PyMuPDF==1.24.10
 openpyxl==3.1.5
 python-docx==1.1.2
+gunicorn
