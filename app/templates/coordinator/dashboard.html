@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Coordinator Dashboard{% endblock %}
+{% block content %}
+<h3 class="mb-4">Class Coordinator Dashboard</h3>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="card stat-card p-3">
+      <span class="text-muted">Total Students</span>
+      <span class="stat-value">{{ total_students }}</span>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card stat-card p-3">
+      <span class="text-muted">Low Attendance Students</span>
+      <span class="stat-value low-attendance">{{ low_attendance_count }}</span>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card stat-card p-3">
+      <span class="text-muted">Total Arrear-Holding Students</span>
+      <span class="stat-value low-attendance">{{ total_arrear_holding_students }}</span>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-4">
+    <a href="{{ url_for('coordinator.upload_result') }}" class="card stat-card p-3 text-decoration-none text-dark">
+      <i class="bi bi-file-earmark-arrow-up fs-3 text-primary mb-2"></i>
+      <h6>Upload Semester Result PDF</h6>
+    </a>
+  </div>
+  <div class="col-md-4">
+    <a href="{{ url_for('coordinator.main_attendance') }}" class="card stat-card p-3 text-decoration-none text-dark">
+      <i class="bi bi-calendar2-week fs-3 text-primary mb-2"></i>
+      <h6>Manage Main Attendance</h6>
+    </a>
+  </div>
+  <div class="col-md-4">
+    <a href="{{ url_for('coordinator.export_report', report_type='low_attendance', format='excel') }}" class="card stat-card p-3 text-decoration-none text-dark">
+      <i class="bi bi-person-exclamation fs-3 text-primary mb-2"></i>
+      <h6>Low Attendance Report</h6>
+    </a>
+  </div>
+  <div class="col-md-4">
+    <a href="{{ url_for('coordinator.reports') }}" class="card stat-card p-3 text-decoration-none text-dark">
+      <i class="bi bi-file-earmark-bar-graph fs-3 text-primary mb-2"></i>
+      <h6>Academic Reports & Export</h6>
+    </a>
+  </div>
+</div>
+{% endblock %}

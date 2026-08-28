@@ -1,0 +1,114 @@
+body {
+  background-color: #f4f6f9;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.sidebar {
+  width: 250px;
+  min-height: 100vh;
+  background-color: #1f4e78;
+}
+
+.sidebar .nav-link {
+  color: rgba(255, 255, 255, 0.85);
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+  margin-bottom: 2px;
+}
+
+.sidebar .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.sidebar .nav-link.active {
+  background-color: #ffffff;
+  color: #1f4e78 !important;
+  font-weight: 600;
+}
+
+.content {
+  min-height: 100vh;
+}
+
+.topbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e5e9;
+}
+
+.stat-card {
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.stat-card .stat-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.login-wrapper {
+  background: linear-gradient(135deg, #1f4e78, #4a90c2);
+}
+
+.login-card {
+  width: 380px;
+  border: none;
+  border-radius: 14px;
+}
+
+.table thead {
+  background-color: #1f4e78;
+  color: #fff;
+}
+
+.low-attendance {
+  color: #c0392b;
+  font-weight: 600;
+}
+
+.badge-pass {
+  background-color: #2e7d32;
+}
+
+.badge-arrear {
+  background-color: #c0392b;
+}
+
+
+.demo-accounts {
+  border-top: 1px solid #e2e5e9;
+  padding-top: 1rem;
+}
+
+.demo-account {
+  position: relative;
+  border: 1px solid #e2e5e9;
+  border-radius: 10px;
+  padding: 0.75rem 0.8rem;
+  margin-bottom: 0.7rem;
+  background: #f8f9fa;
+}
+
+.demo-role {
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.demo-credential {
+  font-size: 0.84rem;
+  overflow-wrap: anywhere;
+  padding-right: 90px;
+}
+
+.demo-use {
+  position: absolute;
+  right: 0.7rem;
+  top: 0.7rem;
+}
+
+@media (max-width: 480px) {
+  .login-card { width: 100%; max-width: 380px; margin: 0 0.75rem; }
+  .demo-use { position: static; margin-top: 0.5rem; }
+  .demo-credential { padding-right: 0; }
+}

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<h4 class="mb-4">Reports & Export</h4>
+<div class="card stat-card p-3" style="max-width: 600px;">
+  <form method="GET" action="{{ url_for('faculty.export_report') }}">
+    <div class="mb-3">
+      <label class="form-label">Subject</label>
+      <select name="subject_id" class="form-select" required>
+        {% for s in faculty.assigned_subjects %}
+          <option value="{{ s.id }}">{{ s.subject_code }} - {{ s.subject_name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Report Type</label>
+      <select name="report_type" class="form-select">
+        <option value="semester_result">Semester Results</option>
+        <option value="attendance">Subject Attendance Report</option>
+        <option value="marks">Internal Marks Report</option>
+      </select>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Format</label>
+      <select name="format" class="form-select">
+        <option value="excel">Excel (.xlsx)</option>
+        <option value="word">Word (.docx)</option>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary"><i class="bi bi-download me-1"></i>Download Report</button>
+  </form>
+</div>
+{% endblock %}

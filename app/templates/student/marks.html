@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Internal Test Marks{% endblock %}
+{% block content %}
+<h4 class="mb-4">My Internal Test Marks</h4>
+{% if tests_by_subject %}{% for subject, tests in tests_by_subject %}<div class="card stat-card p-3 mb-3"><h6>{{ subject.subject_code }} - {{ subject.subject_name }}</h6><table class="table table-sm"><thead><tr><th>Test</th><th>Mark</th><th>Maximum</th></tr></thead><tbody>{% for test in tests %}{% set rec = mark_map.get(test.id) %}<tr><td>{{ test.name }}</td><td>{{ rec.mark if rec and rec.mark is not none else 'Not entered' }}</td><td>{{ test.max_marks }}</td></tr>{% endfor %}</tbody></table></div>{% endfor %}{% else %}<p class="text-muted">No internal tests have been created yet.</p>{% endif %}
+{% endblock %}

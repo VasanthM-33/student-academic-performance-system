@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Semester Results{% endblock %}
+{% block content %}
+<h4 class="mb-4">Semester Results</h4>
+
+<form method="GET" class="row g-2 mb-3" style="max-width: 300px;">
+  <div class="col-8">
+    <input type="number" name="semester" class="form-control" placeholder="Filter by semester" value="{{ semester or '' }}" min="1" max="8">
+  </div>
+  <div class="col-4">
+    <button type="submit" class="btn btn-outline-secondary w-100">Filter</button>
+  </div>
+</form>
+
+<div class="card stat-card p-3">
+  {% if results %}
+  <table class="table table-sm">
+    <thead><tr><th>S.No.</th><th>Register Number</th><th>Student Name</th><th>Semester</th><th>Subject Code</th><th>Subject Name</th><th>Grade</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for r in results %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ r.register_number }}</td>
+        <td>{{ r.student.name }}</td>
+        <td>{{ r.semester }}</td>
+        <td>{{ r.subject_code }}</td>
+        <td>{{ r.subject_name }}</td>
+        <td>{{ r.grade }}</td>
+        <td><span class="badge {{ 'badge-pass' if r.result_status == 'PASS' else 'badge-arrear' }}">{{ r.result_status }}</span></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="text-muted mb-0">No results found. Upload a result PDF first.</p>
+  {% endif %}
+</div>
+{% endblock %}

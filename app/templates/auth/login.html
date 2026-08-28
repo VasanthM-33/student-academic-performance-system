@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block title %}Login{% endblock %}
+{% block guest_content %}
+<div class="login-wrapper d-flex align-items-center justify-content-center min-vh-100 py-4">
+  <div class="card shadow-lg login-card">
+    <div class="card-body p-4">
+      <div class="text-center mb-4">
+        <i class="bi bi-mortarboard-fill display-4 text-primary"></i>
+        <h4 class="mt-2 mb-0">STUDENT ACADEMIC PERFORMANCE MANAGEMENT SYSTEM</h4>
+        <small class="text-muted">Sign in to continue</small>
+      </div>
+
+      <form method="POST" action="{{ url_for('auth.login') }}" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="mb-3">
+          <label class="form-label" for="email">Email</label>
+          <input id="email" type="email" name="email" class="form-control" autocomplete="username" required autofocus>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="password">Password</label>
+          <input id="password" type="password" name="password" class="form-control" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Login</button>
+      </form>
+
+      <div class="demo-accounts mt-4">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <h6 class="mb-0"><i class="bi bi-person-check me-2"></i>Demo Accounts</h6>
+          <span class="badge text-bg-light">For project demo</span>
+        </div>
+
+        <div class="demo-account">
+          <div class="demo-role">Class Coordinator (CC)</div>
+          <div class="demo-credential"><strong>Email:</strong> meena.ramesh@college.edu</div>
+          <div class="demo-credential"><strong>Password:</strong> coordinator123</div>
+          <button type="button" class="btn btn-sm btn-outline-primary demo-use" data-email="meena.ramesh@college.edu" data-password="coordinator123">Use account</button>
+        </div>
+
+        <div class="demo-account">
+          <div class="demo-role">Faculty 1</div>
+          <div class="demo-credential"><strong>Email:</strong> arun.kumar@college.edu</div>
+          <div class="demo-credential"><strong>Password:</strong> faculty123</div>
+          <button type="button" class="btn btn-sm btn-outline-primary demo-use" data-email="arun.kumar@college.edu" data-password="faculty123">Use account</button>
+        </div>
+
+        <div class="demo-account">
+          <div class="demo-role">Faculty 2</div>
+          <div class="demo-credential"><strong>Email:</strong> divya.shree@college.edu</div>
+          <div class="demo-credential"><strong>Password:</strong> faculty123</div>
+          <button type="button" class="btn btn-sm btn-outline-primary demo-use" data-email="divya.shree@college.edu" data-password="faculty123">Use account</button>
+        </div>
+
+        <div class="demo-account">
+          <div class="demo-role">Student — Vasanth M</div>
+          <div class="demo-credential"><strong>Email:</strong> vasanth.m@college.edu</div>
+          <div class="demo-credential"><strong>Password:</strong> student123</div>
+          <button type="button" class="btn btn-sm btn-outline-primary demo-use" data-email="vasanth.m@college.edu" data-password="student123">Use account</button>
+        </div>
+
+        <small class="text-muted d-block mt-2">All accounts above are sample/demo accounts created by seed.py.</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('.demo-use').forEach(function (button) {
+  button.addEventListener('click', function () {
+    document.getElementById('email').value = button.dataset.email;
+    document.getElementById('password').value = button.dataset.password;
+    document.getElementById('email').focus();
+  });
+});
+</script>
+{% endblock %}

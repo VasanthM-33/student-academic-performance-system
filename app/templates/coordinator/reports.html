@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Reports & Export{% endblock %}
+{% block content %}
+<h4 class="mb-4">Academic Reports & Export</h4>
+<div class="card stat-card p-4" style="max-width: 600px;">
+  <form method="GET" action="{{ url_for('coordinator.export_report') }}">
+    <div class="mb-3">
+      <label class="form-label">Report Type</label>
+      <select name="report_type" class="form-select">
+        <option value="low_attendance">Low Attendance Students (Class)</option>
+        <option value="attendance">Complete Class Attendance Report</option>
+        <option value="subject_attendance">Subject-wise Attendance Report</option>
+        <option value="marks">Internal Marks Report</option>
+        <option value="semester_result">Semester Result Report</option>
+        <option value="arrear">Arrear Report</option>
+        <option value="academic_performance">Academic Performance Report</option>
+      </select>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Format</label>
+      <select name="format" class="form-select">
+        <option value="excel">Excel (.xlsx)</option>
+        <option value="word">Word (.docx)</option>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary"><i class="bi bi-download me-1"></i>Download Report</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<h4 class="mb-4">My Profile</h4>
+<div class="card stat-card p-4" style="max-width: 500px;">
+  <table class="table table-borderless mb-0">
+    <tr><th>Name</th><td>{{ student.name }}</td></tr>
+    <tr><th>Register Number</th><td>{{ student.register_number }}</td></tr>
+    <tr><th>Department</th><td>{{ student.department }}</td></tr>
+    <tr><th>Year</th><td>{{ student.year }}</td></tr>
+    <tr><th>Semester</th><td>{{ student.semester }}</td></tr>
+    <tr><th>Section</th><td>{{ student.section }}</td></tr>
+    <tr><th>Email</th><td>{{ student.email }}</td></tr>
+  </table>
+</div>
+{% endblock %}

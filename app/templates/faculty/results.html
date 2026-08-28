@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Semester Results{% endblock %}
+{% block content %}
+<h4 class="mb-4">Semester Results - My Subjects</h4>
+<form method="GET" class="row g-2 mb-3" style="max-width:650px;">
+  <div class="col-md-9"><select name="subject_id" class="form-select" required>
+    <option value="">Select your subject</option>
+    {% for s in assigned_subjects %}<option value="{{ s.id }}" {{ 'selected' if selected_subject and s.id == selected_subject.id else '' }}>{{ s.subject_code }} - {{ s.subject_name }}</option>{% endfor %}
+  </select></div>
+  <div class="col-md-3"><button class="btn btn-primary w-100">View Results</button></div>
+</form>
+<div class="card stat-card p-3">
+{% if results %}
+<table class="table table-sm align-middle"><thead><tr><th>S.No.</th><th>Register Number</th><th>Name</th><th>Semester</th><th>Subject</th><th>Grade</th><th>Status</th></tr></thead><tbody>
+{% for r in results %}<tr><td>{{ loop.index }}</td><td>{{ r.register_number }}</td><td>{{ r.student.name }}</td><td>{{ r.semester }}</td><td>{{ r.subject_code }} - {{ r.subject_name }}</td><td>{{ r.grade }}</td><td>{% if r.result_status == 'PASS' %}<span class="badge text-bg-success">PASS</span>{% else %}<span class="badge badge-arrear">ARREAR</span>{% endif %}</td></tr>{% endfor %}
+</tbody></table>
+{% elif selected_subject %}<p class="text-muted mb-0">No semester results found for this subject.</p>{% else %}<p class="text-muted mb-0">Select a subject to view its semester results.</p>{% endif %}
+</div>
+{% endblock %}

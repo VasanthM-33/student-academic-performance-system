@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Assigned Subjects{% endblock %}
+{% block content %}
+<h4 class="mb-4">Assigned Subjects</h4>
+<div class="card stat-card p-3">
+  {% if faculty.assigned_subjects %}
+  <table class="table table-sm">
+    <thead><tr><th>Code</th><th>Name</th><th>Department</th><th>Semester</th><th>Credits</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for s in faculty.assigned_subjects %}
+      <tr>
+        <td>{{ s.subject_code }}</td>
+        <td>{{ s.subject_name }}</td>
+        <td>{{ s.department }}</td>
+        <td>{{ s.semester }}</td>
+        <td>{{ s.credits }}</td>
+        <td>
+          <a href="{{ url_for('faculty.students', subject_id=s.id) }}" class="btn btn-sm btn-outline-secondary">Students</a>
+          <a href="{{ url_for('faculty.attendance', subject_id=s.id) }}" class="btn btn-sm btn-outline-primary">Attendance</a>
+          <a href="{{ url_for('faculty.marks', subject_id=s.id) }}" class="btn btn-sm btn-outline-primary">Marks</a>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="text-muted mb-0">No subjects assigned yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

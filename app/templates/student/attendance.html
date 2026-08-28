@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Attendance{% endblock %}
+{% block content %}
+<h4 class="mb-4">My Attendance</h4>
+
+<div class="card stat-card p-3 mb-4">
+  <h6>Main Attendance (Semester-wise)</h6>
+  {% if main_attendance_records %}
+  <table class="table table-sm">
+    <thead><tr><th>Semester</th><th>Attended Days</th><th>Total Working Days</th><th>Percentage</th></tr></thead>
+    <tbody>
+    {% for r in main_attendance_records %}
+      <tr>
+        <td>{{ r.semester }}</td>
+        <td>{{ r.attended_days }}</td>
+        <td>{{ r.total_working_days }}</td>
+        <td class="{{ 'low-attendance' if r.attendance_percentage|float < low_attendance_threshold }}">{{ r.attendance_percentage }}%</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="text-muted mb-0">No main attendance records yet.</p>
+  {% endif %}
+</div>
+
+<div class="card stat-card p-3">
+  <h6>Subject-wise Attendance</h6>
+  {% if subject_attendance_records %}
+  <table class="table table-sm">
+    <thead><tr><th>Semester</th><th>Subject</th><th>Attended</th><th>Total</th><th>Percentage</th></tr></thead>
+    <tbody>
+    {% for r in subject_attendance_records %}
+      <tr>
+        <td>{{ r.semester }}</td>
+        <td>{{ r.subject.subject_code }} - {{ r.subject.subject_name }}</td>
+        <td>{{ r.attended_classes }}</td>
+        <td>{{ r.total_classes }}</td>
+        <td class="{{ 'low-attendance' if r.attendance_percentage|float < low_attendance_threshold }}">{{ r.attendance_percentage }}%</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="text-muted mb-0">No subject attendance records yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Main Attendance{% endblock %}
+{% block content %}
+<h4 class="mb-1">Main / Class Attendance</h4>
+<p class="text-muted">Leave both fields blank for a student to skip updating them.</p>
+
+<form method="GET" class="row g-2 mb-3" style="max-width: 300px;">
+  <div class="col-8">
+    <input type="number" name="semester" class="form-control" value="{{ semester }}" min="1" max="8">
+  </div>
+  <div class="col-4">
+    <button type="submit" class="btn btn-outline-secondary w-100">View</button>
+  </div>
+</form>
+
+<form method="POST" action="{{ url_for('coordinator.main_attendance') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="semester" value="{{ semester }}">
+  <div class="card stat-card p-3">
+    <h6>Semester {{ semester }}</h6>
+    <table class="table table-sm align-middle">
+      <thead><tr><th>Register Number</th><th>Name</th><th>Attended Days</th><th>Total Working Days</th><th>Current %</th></tr></thead>
+      <tbody>
+      {% for s in students %}
+        {% set rec = existing.get(s.id) %}
+        <tr>
+          <td>{{ s.register_number }}</td>
+          <td>{{ s.name }}</td>
+          <td><input type="number" min="0" class="form-control form-control-sm" name="attended_{{ s.id }}" value="{{ rec.attended_days if rec else '' }}"></td>
+          <td><input type="number" min="1" class="form-control form-control-sm" name="total_{{ s.id }}" value="{{ rec.total_working_days if rec else '' }}"></td>
+          <td class="{{ 'low-attendance' if rec and rec.attendance_percentage|float < 75 }}">{{ rec.attendance_percentage if rec else '—' }}{% if rec %}%{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <button type="submit" class="btn btn-primary">Save Main Attendance</button>
+  </div>
+</form>
+{% endblock %}

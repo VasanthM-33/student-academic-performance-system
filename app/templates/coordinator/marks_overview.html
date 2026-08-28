@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Internal Marks Overview{% endblock %}
+{% block content %}
+<h4 class="mb-4">Internal Marks Overview</h4>
+<div class="card stat-card p-3">
+  {% if subjects %}
+  <table class="table table-sm">
+    <thead><tr><th>Code</th><th>Name</th><th>Semester</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for s in subjects %}
+      <tr>
+        <td>{{ s.subject_code }}</td>
+        <td>{{ s.subject_name }}</td>
+        <td>{{ s.semester }}</td>
+        <td><a href="{{ url_for('coordinator.manage_tests', subject_id=s.id) }}" class="btn btn-sm btn-primary">Manage Tests</a>
+          <a href="{{ url_for('coordinator.marks_overview_detail', subject_id=s.id) }}" class="btn btn-sm btn-outline-primary">View Marks</a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="text-muted mb-0">No subjects found.</p>
+  {% endif %}
+</div>
+{% endblock %}

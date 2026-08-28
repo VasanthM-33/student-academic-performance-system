@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block title %}Faculty Dashboard{% endblock %}
+{% block content %}
+<h3 class="mb-1">Welcome, {{ faculty.name }} 👋</h3>
+<p class="text-muted">Department: {{ faculty.department }} | Faculty ID: {{ faculty.faculty_id }}</p>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-6">
+    <div class="card stat-card p-3">
+      <span class="text-muted">Assigned Subjects</span>
+      <span class="stat-value">{{ faculty.assigned_subjects|length }}</span>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card stat-card p-3">
+      <span class="text-muted">Total Students</span>
+      <span class="stat-value">{{ total_students }}</span>
+    </div>
+  </div>
+</div>
+
+<div class="card stat-card p-4 mb-4" style="max-width:700px;">
+  <h6 class="mb-3">Semester Average Pass Percentage</h6>
+  <form method="GET" class="row g-2 align-items-end">
+    <div class="col-md-8">
+      <label class="form-label">Select Semester</label>
+      <select name="semester" class="form-select" required>
+        {% for sem in semesters %}<option value="{{ sem }}" {{ 'selected' if sem == selected_semester else '' }}>Semester {{ sem }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-4"><button class="btn btn-primary w-100">View</button></div>
+  </form>
+  <div class="mt-4 text-center">
+    <div class="text-muted">Average Pass Percentage</div>
+    <div class="display-6 fw-bold">{{ pass_percentage }}%</div>
+    <small class="text-muted">Based on semester results for the faculty's assigned subjects ({{ pass_result_count }} result records)</small>
+  </div>
+</div>
+
+<div class="card stat-card p-4 mb-4" style="max-width:700px;">
+  <h6 class="mb-3">Internal Test Average Pass Percentage</h6>
+  <form method="GET" class="row g-2 align-items-end">
+    {% if selected_semester %}<input type="hidden" name="semester" value="{{ selected_semester }}">{% endif %}
+    <div class="col-md-8">
+      <label class="form-label">Select Internal Test</label>
+      <select name="test_id" class="form-select" required>
+        <option value="">Select test</option>
+        {% for test in tests %}
+          <option value="{{ test.id }}" {{ 'selected' if selected_test and test.id == selected_test.id else '' }}>
+            {{ test.name }} — {{ test.subject.subject_code }} / {{ test.max_marks }} marks
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-4"><button class="btn btn-primary w-100">View</button></div>
+  </form>
+  <div class="mt-4 text-center">
+    <div class="text-muted">Average Pass Percentage</div>
+    <div class="display-6 fw-bold">{{ test_pass_percentage }}%</div>
+    <small class="text-muted">Pass = 50% or above of the selected test's maximum mark · {{ test_mark_count }} marks entered</small>
+  </div>
+</div>
+
+<div class="card stat-card p-3">
+  <h6 class="mb-3">Assigned Subjects</h6>
+  {% if faculty.assigned_subjects %}
+  <table class="table table-sm">
+    <thead><tr><th>Code</th><th>Name</th><th>Semester</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for s in faculty.assigned_subjects %}
+      <tr>
+        <td>{{ s.subject_code }}</td>
+        <td>{{ s.subject_name }}</td>
+        <td>{{ s.semester }}</td>
+        <td>
+          <a href="{{ url_for('faculty.attendance', subject_id=s.id) }}" class="btn btn-sm btn-outline-primary">Attendance</a>
+          <a href="{{ url_for('faculty.marks', subject_id=s.id) }}" class="btn btn-sm btn-outline-primary">Marks</a>
+          <a href="{{ url_for('faculty.performance', subject_id=s.id) }}" class="btn btn-sm btn-outline-secondary">Performance</a>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="text-muted mb-0">No subjects assigned yet.</p>{% endif %}
+</div>
+{% endblock %}

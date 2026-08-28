@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Semester Pass Percentage - {{ subject.subject_code }}{% endblock %}
+{% block content %}
+<h4 class="mb-1">Semester Pass Percentage</h4>
+<p class="text-muted">{{ subject.subject_code }} - {{ subject.subject_name }}</p>
+<div class="card stat-card p-4" style="max-width:650px;">
+  <form method="GET" class="row g-2 align-items-end mb-4">
+    <div class="col-md-8">
+      <label class="form-label">Select Semester</label>
+      <select name="semester" class="form-select">
+        {% for sem in semesters %}<option value="{{ sem }}" {{ 'selected' if sem == selected_semester else '' }}>Semester {{ sem }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-4"><button class="btn btn-primary w-100">View</button></div>
+  </form>
+  <div class="text-center">
+    <div class="text-muted">Average Pass Percentage</div>
+    <div class="display-5 fw-bold">{{ pass_percentage }}%</div>
+    <small class="text-muted">{{ total_results }} result records in Semester {{ selected_semester }}</small>
+  </div>
+</div>
+{% endblock %}

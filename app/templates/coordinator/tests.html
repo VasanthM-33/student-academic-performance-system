@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Manage Tests{% endblock %}
+{% block content %}
+<h4 class="mb-1">Manage Internal Tests</h4>
+<p class="text-muted">{{ subject.subject_code }} - {{ subject.subject_name }} · Semester {{ subject.semester }}</p>
+<div class="card stat-card p-4 mb-4" style="max-width:650px;">
+<form method="POST"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="row g-2 align-items-end"><div class="col-md-7"><label class="form-label">Test Name</label><input name="name" class="form-control" placeholder="e.g. CIA 1" required></div><div class="col-md-3"><label class="form-label">Maximum Marks</label><input type="number" name="max_marks" class="form-control" value="50" min="1" required></div><div class="col-md-2"><button class="btn btn-primary w-100">Create</button></div></div>
+</form></div>
+<div class="card stat-card p-3"><h6>Created Tests</h6>{% if tests %}<table class="table table-sm"><thead><tr><th>#</th><th>Name</th><th>Maximum</th><th></th></tr></thead><tbody>{% for t in tests %}<tr><td>{{ loop.index }}</td><td>{{ t.name }}</td><td>{{ t.max_marks }}</td><td><form method="POST" action="{{ url_for('coordinator.delete_test', test_id=t.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this test and its marks?')">Delete</button></form></td></tr>{% endfor %}</tbody></table>{% else %}<p class="text-muted mb-0">No tests created yet.</p>{% endif %}</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Upload Result PDF{% endblock %}
+{% block content %}
+<h4 class="mb-4">Upload Anna University Semester Result PDF</h4>
+<div class="card stat-card p-4" style="max-width: 500px;">
+  <form method="POST" action="{{ url_for('coordinator.upload_result') }}" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="mb-3">
+      <label class="form-label">Semester</label>
+      <input type="number" name="semester" class="form-control" min="1" max="8" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Result PDF</label>
+      <input type="file" name="result_pdf" class="form-control" accept="application/pdf" required>
+    </div>
+    <button type="submit" class="btn btn-primary"><i class="bi bi-upload me-1"></i>Upload & Process</button>
+  </form>
+</div>
+<div class="alert alert-info mt-3" style="max-width: 500px;">
+  <i class="bi bi-info-circle me-2"></i>
+  Register numbers are the primary key. The system extracts each matched student's subject results
+  and stores them separately. Student row order does not matter; supported consolidated tables
+  are read by their register number and subject columns.
+</div>
+{% endblock %}

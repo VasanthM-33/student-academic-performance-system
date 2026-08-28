@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Semester Results{% endblock %}
+{% block content %}
+<h4 class="mb-4">Semester Results</h4>
+{% if results_by_semester %}
+  {% for semester, rows in results_by_semester.items() %}
+  <div class="card stat-card p-3 mb-3">
+    <h6>Semester {{ semester }}</h6>
+    <table class="table table-sm">
+      <thead><tr><th>Subject Code</th><th>Subject Name</th><th>Grade</th><th>Credits</th><th>Status</th></tr></thead>
+      <tbody>
+      {% for r in rows %}
+        <tr>
+          <td>{{ r.subject_code }}</td>
+          <td>{{ r.subject_name }}</td>
+          <td>{{ r.grade }}</td>
+          <td>{{ r.credits }}</td>
+          <td><span class="badge {{ 'badge-pass' if r.result_status == 'PASS' else 'badge-arrear' }}">{{ r.result_status }}</span></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endfor %}
+{% else %}
+  <p class="text-muted">No semester results have been uploaded yet.</p>
+{% endif %}
+{% endblock %}
